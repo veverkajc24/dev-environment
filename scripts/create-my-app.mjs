@@ -12,7 +12,7 @@ function option(flag) {
 
 try {
   if (!name || !/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(name)) {
-    throw new Error('Usage: create-my-app NAME [--owner OWNER] [--template OWNER/REPO]')
+    throw new Error('Usage: create-my-app NAME [--owner OWNER] [--template OWNER/REPO] [--public]')
   }
   const owner = option('--owner') || gh(['api', 'user', '--jq', '.login'])
   const template = option('--template') || `${owner}/app-starter`
@@ -20,8 +20,9 @@ try {
     throw new Error('Invalid owner or template')
   }
   const repo = `${owner}/${name}`
-  console.log(`Creating private repository ${repo} from ${template}`)
-  gh(['repo', 'create', repo, '--template', template, '--private', '--clone'])
+  const visibility = args.includes('--public') ? '--public' : '--private'
+  console.log(`Creating ${visibility.slice(2)} repository ${repo} from ${template}`)
+  gh(['repo', 'create', repo, '--template', template, visibility, '--clone'])
   console.log(`Repository created and cloned. Applying main protection to ${repo}.`)
   const ruleset = protectMain(repo)
   console.log(`Done. Main is protected by ruleset #${ruleset.id}. Run: cd ${name}; npm ci; npm run dev`)
