@@ -1,0 +1,15 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --tag dev-environment:ci .
+      - run: docker run --rm dev-environment:ci sh -c 'node --version && npm --version && gh --version && supabase --version && vercel --version'

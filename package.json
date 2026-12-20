@@ -1,0 +1,8 @@
+{
+  "name": "create-my-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "bin": { "create-my-app": "./scripts/create-my-app.mjs" },
+  "engines": { "node": ">=24" }
+}
