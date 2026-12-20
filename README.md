@@ -12,4 +12,4 @@ Publish the image before switching the starter to the published image. If the pa
 
 Run `npm link` in this repository, then run `create-my-app NAME --owner OWNER --template OWNER/app-starter`. The CLI creates and clones a private repository and applies protection to main. Private repository rulesets require a supported GitHub plan. Use `--public` to explicitly create a public repository instead.
 
-The rules require a pull request, one approval and passing CI. Use `node scripts/protect-main.mjs OWNER/REPO` to repair the ruleset if setup fails.
+The rules require a pull request and passing CI. Authors can merge their own pull requests. Use `node scripts/protect-main.mjs OWNER/REPO` to repair the ruleset if setup fails.
